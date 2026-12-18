@@ -89,6 +89,6 @@ Having already stabilized once in November and lost ground in early December, I 
 
 **On work:**
 
-The medication steadies my heart rate, but my day-to-day energy and how I feel hour to hour are still not predictable yet. For now, I will stick to **time-insensitive tasks of my own selection**, mostly staying out of the way of meetings, external vendors, and customers. Because I cannot predict how I will feel from one hour to the next, scheduling meetings on a calendar does not work well right now — and to be candid, I have never been much of a meetings person anyway.
+The medication steadies my heart rate, but my day-to-day energy and how I feel hour to hour are still not predictable yet. For now, I will stick to **time-insensitive tasks of my own selection**, mostly staying out of the way of meetings, external vendors, and customers.
 
 I am deeply grateful for how supportive everyone has been while I navigate this — and with my overnight recovery back on its own and daytime spikes finally quiet, I am genuinely optimistic about rebuilding step by step from here.
