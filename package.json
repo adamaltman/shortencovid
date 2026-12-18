@@ -1,0 +1,12 @@
+{
+  "name": "shortencovid",
+  "private": true,
+  "scripts": {
+    "dev": "framework preview",
+    "build": "framework build"
+  },
+  "dependencies": {
+    "@redocly/framework": "1.0.1",
+    "@redocly/framework-plugin-blog": "0.1.1"
+  }
+}

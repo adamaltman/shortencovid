@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" fill="none">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="640" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#F2EAE0"/>
+    </linearGradient>
+    <linearGradient id="curve" x1="64" y1="260" x2="576" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B85D3B"/>
+      <stop offset="50%" stop-color="#9A724F"/>
+      <stop offset="100%" stop-color="#24594A"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="240" x2="0" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#24594A" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#24594A" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="512" fill="url(#paper)"/>
+
+  <!-- Subtle notebook grid -->
+  <g stroke="#E3D9C8" stroke-width="1" opacity="0.75">
+    <line x1="0" y1="102" x2="640" y2="102"/>
+    <line x1="0" y1="204" x2="640" y2="204"/>
+    <line x1="0" y1="306" x2="640" y2="306"/>
+    <line x1="0" y1="408" x2="640" y2="408"/>
+    <line x1="128" y1="0" x2="128" y2="512"/>
+    <line x1="256" y1="0" x2="256" y2="512"/>
+    <line x1="384" y1="0" x2="384" y2="512"/>
+    <line x1="512" y1="0" x2="512" y2="512"/>
+  </g>
+
+  <!-- Header metadata -->
+  <circle cx="64" cy="60" r="5" fill="#24594A"/>
+  <text x="80" y="65" font-family="ui-monospace, Menlo, monospace" font-size="13" letter-spacing="0.12em" fill="#6E675B">HOME LOG · DEC 2026</text>
+
+  <!-- Green floor band -->
+  <rect x="330" y="256" width="246" height="58" rx="8" fill="#24594A" opacity="0.08"/>
+  <line x1="330" y1="285" x2="576" y2="285" stroke="#24594A" stroke-width="1.5" stroke-dasharray="5 7" opacity="0.5"/>
+
+  <!-- Soft fill under settled side -->
+  <path d="M 330 282 C 375 292, 415 280, 460 286 C 505 292, 540 284, 574 285 L 574 366 L 330 366 Z" fill="url(#band)"/>
+
+  <!-- Signal wave cleanly framed inside safe margins (x: 64..574) -->
+  <path d="M 64 235
+           L 104 148 L 136 276 L 176 132 L 212 268
+           L 250 176 L 288 264 L 324 232
+           C 356 266, 386 290, 424 284
+           C 464 278, 500 291, 538 285
+           C 554 283, 565 285, 574 285"
+        stroke="url(#curve)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <circle cx="574" cy="285" r="12" fill="#24594A" opacity="0.18"/>
+  <circle cx="574" cy="285" r="5.5" fill="#24594A"/>
+
+  <!-- Three minimal metric tiles along bottom -->
+  <g>
+    <rect x="56" y="388" width="164" height="74" rx="12" fill="#FFFDF9" stroke="#DFD5C5" stroke-width="1"/>
+    <text x="74" y="414" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="0.1em" fill="#7C7569">NIGHT FLOOR</text>
+    <text x="74" y="444" font-family="Georgia, serif" font-size="22" fill="#24594A">52–54 bpm</text>
+
+    <rect x="238" y="388" width="164" height="74" rx="12" fill="#FFFDF9" stroke="#DFD5C5" stroke-width="1"/>
+    <text x="256" y="414" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="0.1em" fill="#7C7569">DAILY LOAD</text>
+    <text x="256" y="444" font-family="Georgia, serif" font-size="22" fill="#B85D3B">-90%+ vs pre</text>
+
+    <rect x="420" y="388" width="164" height="74" rx="12" fill="#FFFDF9" stroke="#DFD5C5" stroke-width="1"/>
+    <text x="438" y="414" font-family="ui-monospace, Menlo, monospace" font-size="11" letter-spacing="0.1em" fill="#7C7569">NEXT STEP</text>
+    <text x="438" y="444" font-family="Georgia, serif" font-size="22" fill="#1E1D1A">Rebuild</text>
+  </g>
+</svg>

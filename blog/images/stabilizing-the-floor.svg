@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6F0E4"/>
+      <stop offset="55%" stop-color="#EFE7D8"/>
+      <stop offset="100%" stop-color="#E7DEC9"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="80" y1="320" x2="1120" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B85D3B"/>
+      <stop offset="45%" stop-color="#A8744B"/>
+      <stop offset="100%" stop-color="#24594A"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="220" x2="0" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#24594A" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#24594A" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <g stroke="#D9CEBC" stroke-width="1" opacity="0.65">
+    <line x1="0" y1="126" x2="1200" y2="126"/>
+    <line x1="0" y1="252" x2="1200" y2="252"/>
+    <line x1="0" y1="378" x2="1200" y2="378"/>
+    <line x1="0" y1="504" x2="1200" y2="504"/>
+    <line x1="200" y1="0" x2="200" y2="630"/>
+    <line x1="400" y1="0" x2="400" y2="630"/>
+    <line x1="600" y1="0" x2="600" y2="630"/>
+    <line x1="800" y1="0" x2="800" y2="630"/>
+    <line x1="1000" y1="0" x2="1000" y2="630"/>
+  </g>
+
+  <rect x="660" y="348" width="540" height="76" fill="#24594A" opacity="0.07"/>
+  <line x1="660" y1="386" x2="1140" y2="386" stroke="#24594A" stroke-width="1.5" stroke-dasharray="6 8" opacity="0.45"/>
+
+  <path d="M 600 345 C 650 375, 700 392, 760 384 C 820 376, 870 390, 930 386 C 990 382, 1050 387, 1130 386 L 1130 560 L 600 560 Z" fill="url(#glow)"/>
+
+  <path d="M 70 290
+           L 125 185 L 165 365 L 215 145 L 260 355
+           L 305 190 L 355 340 L 405 225 L 455 330
+           L 505 268 L 555 352
+           C 605 320, 645 385, 705 382
+           C 765 379, 810 393, 870 385
+           C 930 377, 985 389, 1045 385
+           C 1085 383, 1110 386, 1135 386"
+        stroke="url(#wave)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <circle cx="1135" cy="386" r="14" fill="#24594A" opacity="0.16"/>
+  <circle cx="1135" cy="386" r="6.5" fill="#24594A"/>
+
+  <text x="80" y="92" font-family="ui-monospace, Menlo, monospace" font-size="16" letter-spacing="0.14em" fill="#7D7466">FIELD NOTE · 01</text>
+  <text x="80" y="558" font-family="ui-monospace, Menlo, monospace" font-size="15" letter-spacing="0.08em" fill="#B85D3B">SEP – NOV · UNSTABLE FLOOR</text>
+  <text x="836" y="558" font-family="ui-monospace, Menlo, monospace" font-size="15" letter-spacing="0.08em" fill="#24594A">DEC · SETTLING THE FLOOR</text>
+</svg>

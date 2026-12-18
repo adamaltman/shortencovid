@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shorten COVID: an open lab notebook</title>
+<meta name="description" content="One person, one post-viral illness, measured at home. The tests, the numbers and the rules. Not medical advice.">
+<meta property="og:title" content="Shorten COVID: an open lab notebook">
+<meta property="og:description" content="One person, one post-viral illness, measured at home. The tests, the numbers and the rules.">
+<meta property="og:type" content="article">
+<style>
+:root{
+  color-scheme: light dark;
+  --plane:#f9f9f7; --surface:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+  --hair:#e1e0d9; --axis:#c3c2b7; --ring:rgba(11,11,11,.10); --link:#1c5cab;
+  --s1:#2a78d6; --s2:#eb6834;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --plane:#0d0d0d; --surface:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --muted:#898781;
+    --hair:#2c2c2a; --axis:#383835; --ring:rgba(255,255,255,.10); --link:#86b6ef;
+    --s1:#3987e5; --s2:#d95926;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--plane);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+a{color:var(--link);text-underline-offset:2px}
+.kicker{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin:0}
+header.top{padding:72px 0 44px;border-bottom:1px solid var(--hair)}
+h1{font-size:clamp(42px,10vw,68px);line-height:1;letter-spacing:-.035em;margin:18px 0 22px}
+.lede{font-size:20px;line-height:1.5;color:var(--ink2);max-width:33em;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:14px 36px;margin:32px 0 0;padding:0;list-style:none;font-size:13px;color:var(--ink2)}
+.facts b{display:block;color:var(--ink);font-weight:600;font-size:15px}
+section{padding:52px 0;border-bottom:1px solid var(--hair)}
+h2{font-size:30px;letter-spacing:-.02em;line-height:1.15;margin:12px 0 18px}
+h3{font-size:20px;letter-spacing:-.01em;line-height:1.3;margin:40px 0 4px}
+h3 + .when{margin:0 0 12px;font-size:14px;color:var(--ink2)}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:0 0 6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+@media (max-width:600px){.two{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:18px}
+.card h4{margin:0 0 6px;font-size:16px}
+.card p:last-child{margin-bottom:0}
+.card .sub{font-size:14px;color:var(--ink2);margin:0 0 4px}
+figure{margin:20px 0}
+figure.card{padding:16px 16px 10px}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--ink2);margin:6px 0 2px;padding:0;list-style:none}
+.legend i{display:inline-block;width:16px;height:2px;border-radius:1px;vertical-align:middle;margin-right:6px}
+.chart{position:relative;outline-offset:4px}
+.chart svg{display:block;touch-action:pan-y}
+.grid{stroke:var(--hair);stroke-width:1}
+.axis,.phase,.ref{stroke:var(--axis);stroke-width:1}
+.tick{fill:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.phaselabel{fill:var(--ink2);font-size:12px;font-weight:600}
+.reflabel{fill:var(--ink2);font-size:12px}
+.line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.dot{stroke:var(--surface);stroke-width:2}
+.dlabel{fill:var(--ink);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.slabel{fill:var(--ink2);font-size:12px}
+.cross{stroke:var(--ink2);stroke-width:1}
+.tip{position:absolute;top:22px;pointer-events:none;background:var(--surface);border:1px solid var(--ring);box-shadow:0 6px 20px rgba(0,0,0,.14);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.45;white-space:nowrap;color:var(--ink2)}
+.tip .h{font-weight:600;color:var(--ink2);margin-bottom:2px}
+.tip .r b{color:var(--ink);font-variant-numeric:tabular-nums}
+.tip .r i{display:inline-block;width:12px;height:2px;border-radius:1px;vertical-align:middle;margin-right:6px}
+.tbl{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th{font-weight:600;text-align:left;color:var(--ink2);font-size:13px;border-bottom:1px solid var(--axis);padding:8px 14px 8px 0;vertical-align:bottom}
+td{padding:8px 14px 8px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+td.num,th.num{text-align:right}
+tr.gap td{color:var(--ink2)}
+details{margin:14px 0}
+summary{cursor:pointer;font-size:15px;color:var(--link)}
+.grade{border-left:3px solid var(--axis);padding:2px 0 2px 14px;color:var(--ink2);font-size:15px;margin:18px 0}
+.grade b{color:var(--ink)}
+.log{list-style:none;padding:0;margin:0}
+.log li{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--hair);margin:0}
+.log time,.log .next{font:13px/1.9 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink2)}
+.levels{display:grid;gap:14px;margin:18px 0}
+.level dl{margin:12px 0 0;display:grid;grid-template-columns:96px 1fr;gap:8px 14px;font-size:15px;line-height:1.5}
+.level dt{color:var(--ink2);font-size:13px;padding-top:2px}
+.level dd{margin:0}
+.small{font-size:14px;color:var(--ink2)}
+footer{padding:36px 0 72px;font-size:14px;color:var(--ink2)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">Open lab notebook</p>
+    <h1>Shorten COVID</h1>
+    <p class="lede">One person. One post-viral illness. Tests I can run at home, numbers I can check, and rules that decide what counts. The failures stay on the page.</p>
+    <ul class="facts">
+      <li><b>September 14, 2026</b>Illness began</li>
+      <li><b>November 8, 2026</b>First test battery</li>
+      <li><b>November 15, 2026</b>Last entry</li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<section id="why">
+  <div class="wrap">
+    <p class="kicker">01 · Why</p>
+    <h2>Rest and wait is not a plan I can check</h2>
+    <p>On September 14, 2026 I got a COVID-like illness. I did not take a test. Eight weeks later my heart rate still runs far above my effort, and standing still brings on brain fog. I am a 49-year-old man and I was fit before this.</p>
+
+    <h3>The crashes</h3>
+    <p>At first I tried to come back the usual way. Each time I pushed, I paid one or two days later with a worse night and a day of feeling ill. Hard sessions on October 7 and October 14 each undid several days of recovery in one night. On October 26 a morning of acute stress was enough, with no exercise at all. I crashed within hours, with a heart rate of 75 to 88 lying down and a temperature of 99 °F.</p>
+    <p>This delayed payback is called post-exertional malaise, or PEM. It is the reason I rest and pace now. It is also a design rule for this notebook: a test must be cheap enough that it cannot cause a crash. Since November 3 I log each crash I feel with one tap. There is none so far.</p>
+
+    <h3>The heart workup</h3>
+    <p>A cardiologist found a normal echocardiogram and a coronary calcium score of 0. Blood tests, with vitamin and mineral panels, came back more or less normal.</p>
+    <p>One finding is still open. On a treadmill test on October 16 I reached 12 METs and a peak heart rate of 191. Above a heart rate of about 165 the machine read ST depressions, which can mean that the heart muscle gets too little blood. They cleared within 3 minutes of stopping. There are three explanations: a false positive from motion and a very high heart rate, a narrowed artery, or damage to the small vessels. A coronary CT angiogram on November 16 can rule on the second one only.</p>
+
+    <h3>The aim</h3>
+    <p>The usual advice is to rest and wait. I want to know if the wait can be shorter. I also want numbers that show it, because a feeling of “better” is easy to get wrong.</p>
+  </div>
+</section>
+
+<section id="question">
+  <div class="wrap">
+    <p class="kicker">02 · The question</p>
+    <h2>Does rest heal this, or does it stop at a plateau?</h2>
+    <p>There are two ways to read this illness.</p>
+    <div class="two">
+      <div class="card">
+        <h4>Rest heals it</h4>
+        <p>The injury needs time without new injury, like a broken bone. If this is right, my numbers improve steadily with pacing alone.</p>
+      </div>
+      <div class="card">
+        <h4>Rest is not enough</h4>
+        <p>Recovery stops at a plateau until something pushes it. If this is right, my numbers stay flat until a treatment moves them.</p>
+      </div>
+    </div>
+    <p>I do not need to know the mechanism to tell these apart. I need a test that moves within two weeks. So the first job is the test, not the treatment.</p>
+  </div>
+</section>
+
+<section id="battery">
+  <div class="wrap">
+    <p class="kicker">03 · The battery</p>
+    <h2>Three tests, all at home</h2>
+    <p>The first runs every night. The second runs each week. The third runs every two weeks. All three use consumer devices.</p>
+
+    <h3>1. The night</h3>
+    <ul>
+      <li>An optical arm band (Polar 360) sends heart rate and beat intervals to an iPhone app I wrote.</li>
+      <li>The window is 22:00 to 07:00.</li>
+      <li>The numbers are the median heart rate and RMSSD, a measure of heart rate variability, from 5-minute windows.</li>
+      <li>A green night has a median at or under 65 and an RMSSD at or over 30 ms. A wrist tracker put me near 59 and 39 before the illness. The devices differ, so that is a rough mark.</li>
+      <li>Each day also gets load points: 1 for each minute at 80 to 94 beats a minute, and 4 for each minute at 95 or more.</li>
+    </ul>
+
+    <h3>2. The lean test</h3>
+    <p>This is the NASA 10-minute lean test that the Bateman Horne Center uses, with two lying readings before and one after.</p>
+    <ol>
+      <li>Lie down for 5 minutes. Take a cuff reading at minutes 3 and 5.</li>
+      <li>Stand up. Lean the shoulder blades on a wall with the heels a hand’s width out and the legs loose. Stay 10 minutes. Take a cuff reading each minute.</li>
+      <li>Lie down again. Take a cuff reading 2 minutes later.</li>
+    </ol>
+    <p>An upper-arm cuff with a memory takes the pressures. The band takes the heart rate. I check four flags:</p>
+    <ul>
+      <li>a heart rate rise of 30 or more at two minutes in a row</li>
+      <li>a pressure fall of 20 systolic or 10 diastolic</li>
+      <li>a narrow pulse pressure, under 25% of systolic</li>
+      <li>a pressure rise of 10 systolic at two minutes in a row</li>
+    </ul>
+
+    <h3>3. The posture test, with a control</h3>
+    <ul>
+      <li>A consumer headband (Muse S) has a near-infrared sensor on the forehead. It reports the change in oxygenated and deoxygenated hemoglobin.</li>
+      <li>The protocol is lying 5 minutes, sitting 3, standing still 5, lying 3. Eyes open on one point. Normal breathing. No talking. Nobody touches the headband.</li>
+      <li>A healthy adult runs the same protocol on the same device right after me.</li>
+      <li>The headband shifts at each posture change. So I do not compare levels across a change. I read the slope inside each phase and the response to lying down.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <p class="kicker">04 · Results so far</p>
+    <h2>Five weeks of nights, and what the tests have said so far</h2>
+    <p>Each result gets a grade. A screen is a rough first test that says where to look. A measurement is a number that a clinic would accept. So far I have screens only.</p>
+
+    <h3>Nights, by week</h3>
+    <p class="when">October 7 to November 11, 2026 · 35 nights</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Week of</th><th class="num">Nights</th><th class="num">Night median, mean (range)</th><th class="num">RMSSD, ms</th><th class="num">Load points a day</th><th class="num">Green nights</th></tr></thead>
+        <tbody>
+          <tr><td>Oct 6</td><td class="num">6</td><td class="num">65.5 (59–74)</td><td class="num">30.8</td><td class="num">302</td><td class="num">3 of 6</td></tr>
+          <tr><td>Oct 13</td><td class="num">7</td><td class="num">64.6 (60–70)</td><td class="num">28.2</td><td class="num">647</td><td class="num">2 of 6</td></tr>
+          <tr><td>Oct 20</td><td class="num">7</td><td class="num">61.6 (56–65)</td><td class="num">33.8</td><td class="num">214</td><td class="num">5 of 7</td></tr>
+          <tr><td>Oct 27</td><td class="num">7</td><td class="num">61.7 (57–70)</td><td class="num">32.1</td><td class="num">197</td><td class="num">5 of 7</td></tr>
+          <tr><td>Nov 3</td><td class="num">7</td><td class="num">63.6 (59–68)</td><td class="num">31.1</td><td class="num">397</td><td class="num">4 of 6</td></tr>
+          <tr><td>Nov 10, so far</td><td class="num">1</td><td class="num">63.0</td><td class="num">34.9</td><td class="num">608</td><td class="num">1 of 1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Two nights have no usable RMSSD. They are not in the green count.</p>
+    <p>The two best weeks were the two with the lowest load. Across all 35 nights, a day of 250 points or more gave a next-night median of 64.6. A lighter day gave 61.2.</p>
+    <p>Then the link broke. The last three nights were green after days of 435, 510 and 608 points. The next result explains why.</p>
+    <p>Six nights with a finger oxygen ring, November 7 to 14, were normal: under 1 oxygen dip an hour, against a mild line of 5. So sleep apnea is not behind the night heart rate.</p>
+    <p class="grade"><b>Reading.</b> Through October the nights answered to the load of the day before. In November the load number itself stopped being reliable. The plateau question is still open.</p>
+
+    <h3>The resting rate stepped up</h3>
+    <p class="when">Found November 10, 2026</p>
+    <p>On November 10 my load came to 608 points, the highest on record, on a day when I did almost nothing. So I checked where the points came from. Most of them came while I was still.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th></th><th class="num">Oct 23 to 31</th><th class="num">Nov 6 to 10</th></tr></thead>
+        <tbody>
+          <tr><td>Lying heart rate, in practices and tests</td><td class="num">68</td><td class="num">76</td></tr>
+          <tr><td>Afternoon heart rate while still</td><td class="num">72</td><td class="num">82</td></tr>
+          <tr><td>Night median</td><td class="num">60</td><td class="num">64</td></tr>
+          <tr><td>24-hour average on a second tracker</td><td class="num">66</td><td class="num">72</td></tr>
+          <tr><td>Minutes a day under 80</td><td class="num">about 800</td><td class="num">about 500</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>My resting heart rate went up by 8 to 10 beats on November 1 to 2, and it has stayed there. The points count every minute at 80 or more. With the resting rate at 82, an afternoon on the sofa earns a point a minute. So the total now measures my resting rate, not what I do. From here on I read moving points and still points apart.</p>
+    <p>I do not know the cause yet. The candidates are a gum ulcer that flared on November 1, ten days without a low week, the items I started or stopped between October 30 and November 4, and stress.</p>
+    <p class="grade"><b>Reading.</b> This is the main open finding of the notebook. A raised resting rate with green nights is not a crash. It is a step back from the last week of October.</p>
+
+    <h3>Lean test 1</h3>
+    <p class="when">November 8, 2026, 16:55 · afternoon, not fasting</p>
+
+    <figure class="card">
+      <h4>Heart rate</h4>
+      <p class="sub">Beats a minute, mean of each minute</p>
+      <div class="chart" id="hr-chart"></div>
+    </figure>
+
+    <figure class="card">
+      <h4>Blood pressure</h4>
+      <p class="sub">mmHg, one cuff reading at each mark</p>
+      <ul class="legend"><li><i style="background:var(--s1)"></i>Systolic</li><li><i style="background:var(--s2)"></i>Diastolic</li></ul>
+      <div class="chart" id="bp-chart"></div>
+    </figure>
+
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Flag</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Heart rate rise of 30</td><td>No. Settled rise 20, highest 23</td></tr>
+          <tr><td>Pressure fall</td><td>No, at any minute</td></tr>
+          <tr><td>Narrow pulse pressure</td><td>No. 0 of 9 leaning readings</td></tr>
+          <tr><td>Pressure rise</td><td>Yes. Systolic 7 to 17 over lying, at every reading</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details>
+      <summary>All readings as a table</summary>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Phase</th><th class="num">Minute</th><th class="num">Heart rate</th><th class="num">Blood pressure</th><th class="num">Pulse pressure</th></tr></thead>
+          <tbody>
+            <tr><td>Lying</td><td class="num">1</td><td class="num">79.3</td><td class="num"></td><td class="num"></td></tr>
+            <tr><td>Lying</td><td class="num">2</td><td class="num">80.2</td><td class="num"></td><td class="num"></td></tr>
+            <tr><td>Lying</td><td class="num">3</td><td class="num">82.0</td><td class="num">106/73</td><td class="num">33</td></tr>
+            <tr><td>Lying</td><td class="num">4</td><td class="num">75.8</td><td class="num"></td><td class="num"></td></tr>
+            <tr><td>Lying</td><td class="num">5</td><td class="num">78.1</td><td class="num">108/72</td><td class="num">36</td></tr>
+            <tr class="gap"><td>Leaning</td><td class="num">0</td><td class="num"></td><td class="num">not taken</td><td class="num"></td></tr>
+            <tr><td>Leaning</td><td class="num">1</td><td class="num">94.8</td><td class="num">123/79</td><td class="num">44</td></tr>
+            <tr><td>Leaning</td><td class="num">2</td><td class="num">92.9</td><td class="num">119/79</td><td class="num">40</td></tr>
+            <tr><td>Leaning</td><td class="num">3</td><td class="num">91.1</td><td class="num">121/78</td><td class="num">43</td></tr>
+            <tr><td>Leaning</td><td class="num">4</td><td class="num">91.3</td><td class="num">116/79</td><td class="num">37</td></tr>
+            <tr><td>Leaning</td><td class="num">5</td><td class="num">93.2</td><td class="num">115/83</td><td class="num">32</td></tr>
+            <tr><td>Leaning</td><td class="num">6</td><td class="num">96.3</td><td class="num">missed</td><td class="num"></td></tr>
+            <tr><td>Leaning</td><td class="num">7</td><td class="num">94.0</td><td class="num">120/83</td><td class="num">37</td></tr>
+            <tr><td>Leaning</td><td class="num">8</td><td class="num">95.8</td><td class="num">124/77</td><td class="num">47</td></tr>
+            <tr><td>Leaning</td><td class="num">9</td><td class="num">98.9</td><td class="num">121/71</td><td class="num">50</td></tr>
+            <tr><td>Leaning</td><td class="num">10</td><td class="num">100.2</td><td class="num">125/82</td><td class="num">43</td></tr>
+            <tr class="gap"><td>Cuff reading, then lying down</td><td class="num"></td><td class="num">99.7</td><td class="num"></td><td class="num"></td></tr>
+            <tr><td>Lying again</td><td class="num">1</td><td class="num">76.3</td><td class="num"></td><td class="num"></td></tr>
+            <tr><td>Lying again</td><td class="num">2</td><td class="num">71.9</td><td class="num">116/75</td><td class="num">41</td></tr>
+            <tr><td>Lying again</td><td class="num">last 30 s</td><td class="num">76.0</td><td class="num"></td><td class="num"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <p>My pressure does not fall when I stand. It rises a little, with the heart rate up 20. The heart rate crept up through the lean, from 91 at minute 3 to 100 at minute 10. Back on my back it fell to 72 within a minute, which is under the value before the test.</p>
+    <p class="grade"><b>Grade.</b> One afternoon test. A wrist band, so no beat-to-beat data. Two cuff readings missed. A screen, not a result.</p>
+
+    <h3>Posture test, with a control</h3>
+    <p class="when">November 9, 2026, 10:30 · the control ran at about 10:57</p>
+
+    <figure class="card">
+      <h4>Me</h4>
+      <p class="sub">Forehead hemoglobin, change in µM from the session start</p>
+      <ul class="legend"><li><i style="background:var(--s2)"></i>Oxygenated</li><li><i style="background:var(--s1)"></i>Deoxygenated</li></ul>
+      <div class="chart" id="ox-me"></div>
+    </figure>
+
+    <figure class="card">
+      <h4>Healthy control</h4>
+      <p class="sub">Same device and protocol, 27 minutes later</p>
+      <ul class="legend"><li><i style="background:var(--s2)"></i>Oxygenated</li><li><i style="background:var(--s1)"></i>Deoxygenated</li></ul>
+      <div class="chart" id="ox-control"></div>
+    </figure>
+    <p class="small">I measured these curves from the app’s own charts, to about 0.1 µM. Each line is the mean of the left and the right sensor, and it stops where one side cannot be read. The lines break at each posture change, because the headband shifts there. The first minute is left out while the sensor settles.</p>
+
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Phase</th><th>Me</th><th>Healthy control</th></tr></thead>
+        <tbody>
+          <tr><td>Lying, 5 min</td><td>Heart rate 78, falling to 75. Index drifts up, from 1.0 to 3.4.</td><td>Heart rate 69. Index flat near 1.5.</td></tr>
+          <tr><td>Sitting, 3 min</td><td>Heart rate 76. Index rises from 0.4 to 2.0.</td><td>Heart rate 67. Index near 0.2, with a slight fall.</td></tr>
+          <tr><td>Standing still, 5 min</td><td>Heart rate 88, creeping to 92. Index flat: 0.8 in the first minute, 1.0 in the last.</td><td>Heart rate 81, flat. Index −1.0 in the first minute, +1.1 in the last. It climbed from the third minute.</td></tr>
+          <tr><td>Lying again, 3 min</td><td>Heart rate 71. Index 6.0 to 6.4, held for the 2 minutes on record.</td><td>Heart rate 69. Index 4.2, then back to 1.9 within 2 minutes.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Index: oxygenated minus deoxygenated hemoglobin, in µM, read from the curves above, minute by minute.</p>
+    <p class="small">The near-infrared headset did not come before either test. There was no session on November 8. The session on November 9 was at 16:05, five hours after the test.</p>
+    <p>Sitting cost me nothing. While I stood still, my signals stayed flat for all 5 minutes. Hers started low and climbed back from the third minute. After I lay down, my index stayed high for as long as the record runs. Hers settled back to her first lying level.</p>
+    <p>The heart rate rise from sitting was 12 beats in both of us. The heart rate did not separate us. The time course of the forehead signal did.</p>
+
+    <h3>A first stand, the evening before</h3>
+    <p class="when">November 8, 2026, 18:24 · a seated meditation, then standing still</p>
+
+    <figure class="card">
+      <h4>Me, sitting then standing</h4>
+      <p class="sub">Forehead hemoglobin, change in µM from the session start</p>
+      <ul class="legend"><li><i style="background:var(--s2)"></i>Oxygenated</li><li><i style="background:var(--s1)"></i>Deoxygenated</li></ul>
+      <div class="chart" id="ox-stand"></div>
+    </figure>
+
+    <p>This was the first time I stood up with the headband on. At the stand the oxygenated signal fell about 4 µM and the deoxygenated signal rose 2 to 3. Both held for the 6 minutes of standing. The oxygenated signal began to climb back in the last 2 minutes. The deoxygenated signal kept rising.</p>
+    <p>The step is much larger than on the next morning. I had no control that evening, and a step at a posture change can come from the headband. So this one counts as a lead, not as a result.</p>
+    <p class="grade"><b>Grade.</b> Two sessions for me and one for the control. A consumer sensor with relative units. Skin and scalp blood are in the signal. The size of the signal differs between heads, so only the time courses compare. On November 10 I sat still for 10 minutes with the headband on and changed nothing. The index still wandered by about 1 µM and drifted up by 2. So a difference under about 2 µM is inside the noise. The stand on November 8 and the two lie-down responses are well outside it. The difference between us while standing on November 9 is at its edge. A screen with a control, not a measurement.</p>
+
+    <h3>One-liter drink test</h3>
+    <p class="when">November 11, 2026, 10:10 · reclined, chest strap</p>
+    <p>The question: is low blood volume behind the raised resting rate? I drank one liter of water with 1,600 mg of sodium and ate two dates. Then I stayed in the same position for an hour. The method follows a study in young people with POTS (<a href="https://doi.org/10.1016/j.jpeds.2019.07.041">Medow and colleagues, 2019</a>).</p>
+
+    <figure class="card">
+      <h4>Heart rate around the drink</h4>
+      <p class="sub">Beats a minute, 5-minute means. Time in minutes from the start of the drink</p>
+      <div class="chart" id="ors-chart"></div>
+    </figure>
+
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Period</th><th class="num">Heart rate</th></tr></thead>
+        <tbody>
+          <tr><td>Typing on a device, 50 to 30 minutes before</td><td class="num">79.5</td></tr>
+          <tr><td>Watching TV, no device, 25 to 10 minutes before</td><td class="num">75.2</td></tr>
+          <tr><td>Planned baseline, the 10 minutes before</td><td class="num">79.6</td></tr>
+          <tr><td>Drinking</td><td class="num">93</td></tr>
+          <tr><td>10 to 30 minutes after the start</td><td class="num">72.6</td></tr>
+          <tr><td>50 to 65 minutes after the start</td><td class="num">77.1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>I set the rule before the test: the last 15 minutes against the 10-minute baseline, and a fall under 3 counts as no effect. The fall was 2.5. The baseline was not steady, so I also compared with the calm quarter hour before it. Against that, the end was 1.9 higher. There was a short dip to about 72 that was gone within 40 minutes. That is the known brief reflex to a large drink.</p>
+    <p>A null result. Low blood volume is not the main cause of the raised resting rate. One side result: typing on a device cost about 4 beats against watching TV in the same spot.</p>
+    <p class="grade"><b>Grade.</b> One run. A reclined position is less sensitive than standing. A full bladder raised the last minutes. A screen that points away from one cause.</p>
+
+    <h3>Lactate after a floor session</h3>
+    <p class="when">November 11, 2026, 12:27 to 13:03 · finger sticks, chest strap</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Sample</th><th class="num">Lactate, mmol/L</th></tr></thead>
+        <tbody>
+          <tr><td>Rest, lying, two sticks</td><td class="num">1.4 and 1.4</td></tr>
+          <tr><td>Right after 10 minutes of floor exercises</td><td class="num">2.6</td></tr>
+          <tr><td>About 9 minutes after</td><td class="num">3.8</td></tr>
+          <tr><td>About 16 minutes after</td><td class="num">3.4</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Rest is normal. The late peak is expected after holds, and 3.8 is in the range that healthy adults reach after strength work. It cleared at a normal speed. So there is no lactate finding.</p>
+    <p>The heart rate is the finding. The work felt moderate. My heart ran at 98 to 120 for ten minutes, with a peak of 131, lying on the floor. So I cannot pace a session by feel. The number has to do it.</p>
+    <p class="grade"><b>Grade.</b> A general home meter, not a validated brand, so the values are relative. The work was not light, so the question of lactate after light work is still open.</p>
+  </div>
+</section>
+
+<section id="reading">
+  <div class="wrap">
+    <p class="kicker">05 · What I think it shows</p>
+    <h2>The pressure holds. The brain signal does not recover.</h2>
+    <ol>
+      <li>My blood pressure holds when I stand. The textbook problem, a pressure fall, is not what I have.</li>
+      <li>My heart rate rise is moderate, and it did not separate me from a healthy adult. If I judge a treatment by heart rate alone, I can miss the part that matters.</li>
+      <li>The forehead oxygen signal does not recover while I stand still. A healthy adult’s recovered within 5 minutes. This fits a published finding. In 429 people with ME/CFS, blood flow to the brain fell about 26% on a tilt table, against 7% in healthy people. It also fell in patients with a normal heart rate and pressure (<a href="https://doi.org/10.1016/j.cnp.2020.01.003">van Campen and colleagues, 2020</a>).</li>
+      <li>My resting heart rate stepped up at the start of November and has stayed up. A liter of salt water did not bring it down, so low blood volume is not the main cause. What drives it is the open question.</li>
+      <li>None of this is proven in me. I have two rough tests, the stand on November 8 and the posture test on November 9. They point the same way, but the first was far larger than the second. A tilt test with a Doppler measurement of brain blood flow would give the real number.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="model">
+  <div class="wrap">
+    <p class="kicker">06 · Working model</p>
+    <h2>Three levels, with three different rules</h2>
+    <p>This is a model, not a finding. I use it to sort ideas and to choose what to measure.</p>
+    <p>A review of long COVID lists damage to the lining of the blood vessels and faulty nerve signalling among the main mechanisms under study (<a href="https://doi.org/10.1038/s41579-022-00846-2">Davis and colleagues, 2023</a>). I think of two small tissues: the small nerve fibers and the small blood vessels. They form one loop. The small nerves set the width of the small vessels, and the small vessels feed the small nerves. Damage to one can slow the repair of the other.</p>
+    <p>I do not know which one is damaged in me, or how. But I can act on three levels, and each level follows its own rule.</p>
+    <div class="levels">
+      <div class="card level">
+        <h4>1. Structure</h4>
+        <p class="sub">The nerve fibers and the vessels themselves</p>
+        <dl>
+          <dt>Rule</dt><dd>It heals with time, food, blood flow and no new injury. I do not expect a sensation to rebuild tissue.</dd>
+          <dt>From my list</dt><dd>Pacing. The slow ramp of exercise done lying down.</dd>
+          <dt>How I read it</dt><dd>Slowly. The nights and the lean test, month by month.</dd>
+        </dl>
+      </div>
+      <div class="card level">
+        <h4>2. Reflexes</h4>
+        <p class="sub">The ones that hold blood pressure and brain blood flow when I stand</p>
+        <dl>
+          <dt>Rule</dt><dd>A reflex adapts to an input that is repeated, graded and tolerable.</dd>
+          <dt>From my list</dt><dd>Static back with paced breathing. Leg crossing with muscle tensing. Inspiratory muscle training. Breathing retraining, if the capnometer shows over-breathing.</dd>
+          <dt>How I read it</dt><dd>Quickly. The posture test and the lean test, within weeks.</dd>
+        </dl>
+      </div>
+      <div class="card level">
+        <h4>3. State</h4>
+        <p class="sub">How alarmed the whole system is</p>
+        <dl>
+          <dt>Rule</dt><dd>Stress, bad sleep and strong emotion lower what the other two levels can take.</dd>
+          <dt>From my list</dt><dd>The points budget. Sleep. The self-hypnosis audio. Cooling.</dd>
+          <dt>How I read it</dt><dd>The next night, and the crash log.</dd>
+        </dl>
+      </div>
+    </div>
+    <p>Some items fit none of the three. Salt water and compression hold the circulation up while I stand. They support, and they show me which part is weak. End-tidal CO2 and blood lactate are measurements, not treatments.</p>
+    <p>Three items aim at the structure itself: the near-infrared headset, PEMF and hyperbaric oxygen. I have no measurement yet that any of them reaches it.</p>
+    <p>One caution covers all three levels. Every input is also a load. On November 9, a day full of tests, more of my load points came while I sat still than while I moved. So each input gets a dose, a readout and its own turn.</p>
+
+    <h3>A candidate inside level 2: the oxygen sensor</h3>
+    <p>The carotid body is a sensor in the neck. It reads the oxygen in the blood, and it also reacts when its own blood flow falls. When it fires, it raises the breathing and the sympathetic drive.</p>
+    <p>Three studies make it a candidate. In nine healthy adults, 20 minutes of low oxygen left the sympathetic nerve activity raised for at least 20 minutes after the oxygen was normal again (<a href="https://doi.org/10.1152/jappl.2001.91.4.1555">Xie and colleagues, 2001</a>). In one group of people with POTS, CO2 and brain blood flow fell when they were upright, and added CO2 brought the heart rate back to the level of the controls. The authors propose that low blood flow to the sensor starts this, but they did not measure it (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6064900/">Stewart and colleagues, 2018</a>). In 14 people with long COVID, the breathing response to low oxygen was about 2.6 times that of 14 controls (<a href="https://doi.org/10.1038/s43856-024-00447-5">El-Medany and colleagues, 2024</a>).</p>
+    <p>My own data sets one limit. The oxygen in my blood was normal on six nights. So if this applies to me, the cause is low blood flow to the sensor when I am upright, not low oxygen in the blood. The first item in the queue is the test. If my CO2 falls when I lean, this idea gains weight. If my CO2 stays level, it loses weight.</p>
+  </div>
+</section>
+
+<section id="tried">
+  <div class="wrap">
+    <p class="kicker">07 · Tried so far</p>
+    <h2>What I tried before the battery existed</h2>
+    <p>None of these ran by the rules in the next section. I judged most of them by heart rate. The posture test has since shown that heart rate can miss the effect. So “no effect” in this table means no effect on heart rate.</p>
+    <p>One yardstick helps to read it. Lying still with music for 20 minutes lowered my heart rate by 3.2. No lying practice in this table has beaten that on heart rate.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>What</th><th>What I saw</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Pacing: a daily points budget and an alert at 97 beats a minute</td><td>Lighter days give better nights: a median of 61.2 against 64.7</td><td>Ongoing</td></tr>
+          <tr><td>Static back with paced breathing: lying flat with the calves on a chair, 10 to 15 minutes, three times a day</td><td>One test: heart rate 77 before, 73 during</td><td>Ongoing</td></tr>
+          <tr><td>Self-hypnosis audio that I made: five episodes of 20 to 30 minutes, in the evening</td><td>Four episodes tested: heart rate 2 to 6 lower during the episode</td><td>Ongoing</td></tr>
+          <tr><td>Leg compression: waist-high stockings and tights</td><td>No effect on heart rate. Standing rise 20.0 with stockings and binder, 19.6 with neither</td><td>Stopped November 4. In the queue</td></tr>
+          <tr><td>Abdominal binder</td><td>No effect on heart rate beyond about 3 beats when seated</td><td>Stopped November 4. In the queue</td></tr>
+          <tr><td>PCM cooling rings on the neck</td><td>Mixed. One evening the heart rate fell and HRV rose. A second test showed no change. It feels good in heat</td><td>Ongoing</td></tr>
+          <tr><td>Near-infrared headset (Vielight), gamma mode at 40 Hz, 20 minutes, a few times a week</td><td>Two tests in October, lying down: heart rate 3.3 lower in one and 0.7 higher in the other. Not yet tested on the posture test</td><td>Ongoing. In the queue</td></tr>
+          <tr><td>Vagus nerve stimulator on the neck, now and then</td><td>Not measured yet</td><td>Ongoing</td></tr>
+          <tr><td>Red light on the body</td><td>Not measured. It felt like too much stimulus</td><td>Stopped</td></tr>
+          <tr><td>Scalp massager</td><td>Two tests, lying down. In the 5-minute one the heart rate was 4.5 higher during the massage and came back after. That is inside the noise</td><td>Ongoing</td></tr>
+          <tr><td>Inspiratory trainer (iBreather)</td><td>One test, too short to read. I used it daily before the illness</td><td>In the queue</td></tr>
+          <tr><td>Benfotiamine, 250 mg a day</td><td>Not measured. Blood B1 was normal before I started</td><td>Ongoing</td></tr>
+          <tr><td>L-arginine, 1,500 mg twice a day, with vitamin C, since October 23</td><td>Not measured. It started before the battery existed, so only a planned stop can test it</td><td>Ongoing. I plan to continue past the first 28 days</td></tr>
+          <tr><td>Aspirin, 81 mg a day, prescribed by the cardiologist</td><td>Not measured</td><td>Stopped on November 13, before a scan and to see if my gums bleed less</td></tr>
+          <tr><td>Nattokinase, 100 mg a day, October 30 to November 9</td><td>Not measured</td><td>Paused November 10 while I take aspirin</td></tr>
+          <tr><td>Loratadine (Claritin), 10 mg a day since about October 30</td><td>Not measured</td><td>Stopped on November 12 for one week, to test it against the raised resting rate</td></tr>
+          <tr><td>Taurine, one dose on November 10</td><td>Not measured</td><td>None since</td></tr>
+          <tr><td>Sleeping with the head higher than the feet: the bed adjusted and an incline cushion</td><td>Not measured yet</td><td>From the night of November 11</td></tr>
+          <tr><td>Creatine, 5 g, from October 27 but not every day</td><td>Not measured. Too irregular to test</td><td>Stopped for now. A daily restart is planned after November 16</td></tr>
+          <tr><td>Nitrate-rich food: arugula and beets</td><td>Not measured. An antiseptic mouthwash blocks the nitrate path from November 2 to about November 23</td><td>Ongoing</td></tr>
+          <tr><td>Chlorhexidine mouthwash for a gum ulcer, prescribed by the dentist</td><td>Not measured</td><td>A two-week course that ends about November 16</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>This is a long list, and that is a problem of its own. Several items act on blood clotting or on the blood vessels at the same time. That adds risk, and it means I cannot say which item does what. From here on the background stays fixed while a trial runs.</p>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="wrap">
+    <p class="kicker">08 · Rules of the lab</p>
+    <h2>What counts as a result</h2>
+    <ul>
+      <li>One change at a time.</li>
+      <li>Each trial runs two weeks on and two weeks off, twice.</li>
+      <li>The outcomes are the ones a device records: the standing slope, the lean-test numbers and the night median. Symptoms come second, because I cannot blind myself.</li>
+      <li>A change counts only if it is larger than twice the normal spread of the baseline.</li>
+      <li>A treatment that fails two cycles is dropped.</li>
+      <li>A null result gets published like any other.</li>
+      <li>The control runs the posture test on every battery day, so device drift shows.</li>
+      <li>A trend counts only after the same method has read the old data too.</li>
+      <li>A curve is measured from the data. It is not read off a picture by eye.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="queue">
+  <div class="wrap">
+    <p class="kicker">09 · The queue</p>
+    <h2>What gets tested next</h2>
+    <p>Running now: a one-week stop of loratadine from November 12, and then a restart.</p>
+    <p>The rest has no result yet. The order is not by price. The first item is a measurement that can redirect all the others, so it comes first. After it, the order is by the time and the risk that each item costs me, lowest first.</p>
+    <ol>
+      <li><b>End-tidal CO2, lying against leaning.</b> Over-breathing lowers CO2, and low CO2 narrows the brain vessels. This is also the test for the oxygen-sensor idea in the working model. A capnometer arrives in the week of November 16.</li>
+      <li><b>Compression stockings and the abdominal binder, on the posture test.</b> I stopped both because my heart rate did not change. One crossover trial found that stockings reduce the fall in brain blood flow on a tilt table and leave the heart rate unchanged (<a href="https://doi.org/10.3390/medicina58010051">van Campen and colleagues, 2022</a>). So heart rate was the wrong judge.</li>
+      <li><b>Leg crossing with muscle tensing</b> from minute 2.5 of standing.</li>
+      <li><b>Blood lactate after an easy walk,</b> with the heart rate under 100. The first run, after a floor session, is in the results. The finger sticks left my fingers sore for days, so this stays a one-time test and not a regular one.</li>
+      <li><b>Inspiratory muscle training.</b></li>
+      <li><b>The near-infrared headset,</b> before and after a session, on the posture test.</li>
+      <li><b>PEMF,</b> before and after a session, on the posture test. A device is on order. I know of no human study of PEMF and brain blood flow.</li>
+      <li><b>A slow ramp of exercise done lying down,</b> with the heart-rate alarm as the limit.</li>
+      <li><b>Hyperbaric oxygen (HBOT).</b> One randomized trial of 73 people with long COVID found better cognition and energy after 40 sessions, with changes on brain perfusion scans (<a href="https://doi.org/10.1038/s41598-022-15565-0">Zilberman-Itskovich and colleagues, 2022</a>). Some of its authors work for or hold shares in an HBOT company. It costs the most time and money of anything here.</li>
+    </ol>
+    <p>The last item waits. It gets its turn only if four weeks of battery data show a plateau.</p>
+  </div>
+</section>
+
+<section id="log">
+  <div class="wrap">
+    <p class="kicker">10 · Log</p>
+    <h2>Entries</h2>
+    <ul class="log">
+      <li><span class="next">Next</span><span>One-week stop of loratadine from November 12. CT angiogram on November 16. Battery in the week of November 16, with CO2 if the capnometer is here.</span></li>
+      <li><time datetime="2026-11-15">2026-11-15</time><span>Added a candidate to the working model: the oxygen sensor in the neck. The oxygen ring now has six normal nights.</span></li>
+      <li><time datetime="2026-11-11">2026-11-11</time><span>One-liter drink test: no effect, so low volume is not the main cause of the raised resting rate. First lactate test, after a floor session: normal. The session went well over my heart-rate limit while it felt moderate. Fourth normal night on the oxygen ring.</span></li>
+      <li><time datetime="2026-11-10">2026-11-10</time><span>Found that my resting heart rate stepped up at the start of November. Sat still for 10 minutes with the headband on, to get its noise level. Measured the headband curves from the app’s charts. That corrected my first reading of the posture test, which I had made by eye.</span></li>
+      <li><time datetime="2026-11-09">2026-11-09</time><span>Posture test with a healthy control. Her forehead signal recovered while standing. Mine stayed flat. Same heart rate rise.</span></li>
+      <li><time datetime="2026-11-08">2026-11-08</time><span>First lean test: the pressure holds and the heart rate rises 20. First stand with the headband on.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="wrap">
+    <p class="kicker">Sources</p>
+    <ul class="small">
+      <li>Lee, Vernon, Bateman and colleagues. The 10-minute NASA lean test in ME/CFS. <i>Journal of Translational Medicine</i>, 2020. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7429890/">PMC7429890</a></li>
+      <li>van Campen, Verheugt, Rowe, Visser. Cerebral blood flow is reduced in ME/CFS during head-up tilt testing even in the absence of hypotension or tachycardia. <i>Clinical Neurophysiology Practice</i>, 2020. <a href="https://doi.org/10.1016/j.cnp.2020.01.003">doi:10.1016/j.cnp.2020.01.003</a></li>
+      <li>Davis, McCorkell, Vogel, Topol. Long COVID: major findings, mechanisms and recommendations. <i>Nature Reviews Microbiology</i>, 2023. <a href="https://doi.org/10.1038/s41579-022-00846-2">doi:10.1038/s41579-022-00846-2</a></li>
+      <li>Medow, Guber, Chokshi, Terilli, Visintainer, Stewart. The benefits of oral rehydration on orthostatic intolerance in children with postural tachycardia syndrome. <i>The Journal of Pediatrics</i>, 2019. <a href="https://doi.org/10.1016/j.jpeds.2019.07.041">doi:10.1016/j.jpeds.2019.07.041</a></li>
+      <li>Zilberman-Itskovich and colleagues. Hyperbaric oxygen therapy improves neurocognitive functions and symptoms of post-COVID condition: randomized controlled trial. <i>Scientific Reports</i>, 2022. <a href="https://doi.org/10.1038/s41598-022-15565-0">doi:10.1038/s41598-022-15565-0</a></li>
+      <li>van Campen, Rowe, Visser. Compression stockings improve cardiac output and cerebral blood flow during tilt testing in ME/CFS: a randomized crossover trial. <i>Medicina</i>, 2022. <a href="https://doi.org/10.3390/medicina58010051">doi:10.3390/medicina58010051</a></li>
+      <li>Xie, Skatrud, Puleo, Morgan. Exposure to hypoxia produces long-lasting sympathetic activation in humans. <i>Journal of Applied Physiology</i>, 2001. <a href="https://doi.org/10.1152/jappl.2001.91.4.1555">doi:10.1152/jappl.2001.91.4.1555</a></li>
+      <li>Stewart and colleagues. Postural hyperventilation as a cause of postural tachycardia syndrome. <i>Journal of the American Heart Association</i>, 2018. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6064900/">PMC6064900</a></li>
+      <li>El-Medany and colleagues. Carotid body dysregulation contributes to Long COVID symptoms. <i>Communications Medicine</i>, 2024. <a href="https://doi.org/10.1038/s43856-024-00447-5">doi:10.1038/s43856-024-00447-5</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>This is one person’s record. It is not medical advice, and I am not a doctor. Do not copy a test or a treatment from this page without talking to yours.</p>
+    <p>Updated November 15, 2026.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e;}
+  function div(c,t){var d=document.createElement('div');d.className=c;if(t!=null)d.textContent=t;return d;}
+
+  function chart(host,cfg){
+    var svg=el('svg',{role:'img','aria-label':cfg.label});
+    var tip=div('tip');tip.hidden=true;
+    host.appendChild(svg);host.appendChild(tip);
+    host.tabIndex=0;
+    var xs=[];
+    cfg.series.forEach(function(s){s.pts.forEach(function(p){if(xs.indexOf(p.x)<0)xs.push(p.x);});});
+    xs.sort(function(a,b){return a-b;});
+    var cur=-1,g=null;
+
+    function draw(){
+      var W=host.clientWidth,H=cfg.height||230,m={l:34,r:cfg.rightPad||14,t:26,b:30};
+      if(!W)return;
+      svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('width',W);svg.setAttribute('height',H);
+      while(svg.firstChild)svg.removeChild(svg.firstChild);
+      function x(v){return m.l+(v-cfg.x[0])/(cfg.x[1]-cfg.x[0])*(W-m.l-m.r);}
+      function y(v){return H-m.b-(v-cfg.y[0])/(cfg.y[1]-cfg.y[0])*(H-m.t-m.b);}
+      cfg.yTicks.forEach(function(t){
+        svg.appendChild(el('line',{x1:m.l,x2:W-m.r,y1:y(t),y2:y(t),'class':'grid'}));
+        svg.appendChild(el('text',{x:m.l-6,y:y(t)+4,'text-anchor':'end','class':'tick'},t));
+      });
+      cfg.phases.forEach(function(p,i){
+        if(i>0)svg.appendChild(el('line',{x1:x(p.from),x2:x(p.from),y1:4,y2:H-m.b,'class':'phase'}));
+        svg.appendChild(el('text',{x:x(p.from)+(i>0?6:0),y:14,'class':'phaselabel'},p.name));
+      });
+      svg.appendChild(el('line',{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,'class':'axis'}));
+      cfg.xTicks.forEach(function(t){svg.appendChild(el('text',{x:x(t),y:H-m.b+17,'text-anchor':'middle','class':'tick'},t));});
+      svg.appendChild(el('text',{x:x(cfg.x[1]),y:H-m.b+17,'text-anchor':'end','class':'tick'},'min'));
+      if(cfg.ref){
+        svg.appendChild(el('line',{x1:m.l,x2:W-m.r,y1:y(cfg.ref.y),y2:y(cfg.ref.y),'class':'ref'}));
+        if(cfg.ref.name)svg.appendChild(el('text',{x:x(cfg.ref.at),y:y(cfg.ref.y)+(cfg.ref.below?15:-6),'text-anchor':'middle','class':'reflabel'},cfg.ref.name));
+      }
+      var cross=el('line',{y1:20,y2:H-m.b,'class':'cross',visibility:'hidden'});
+      svg.appendChild(cross);
+      cfg.series.forEach(function(s){
+        var d='';
+        s.pts.forEach(function(p,i){d+=(i===0||p.gap?'M':'L')+x(p.x).toFixed(1)+' '+y(p.y).toFixed(1)+' ';});
+        svg.appendChild(el('path',{d:d,'class':'line',style:'stroke:var('+s.color+')'}));
+      });
+      var marks=[];
+      cfg.series.forEach(function(s){
+        if(cfg.dots!==false)s.pts.forEach(function(p){
+          svg.appendChild(el('circle',{cx:x(p.x),cy:y(p.y),r:4,'class':'dot',style:'fill:var('+s.color+')'}));
+          if(p.tag)svg.appendChild(el('text',{x:x(p.x),y:y(p.y)+(p.below?18:-10),'text-anchor':'middle','class':'dlabel'},p.tag));
+        });
+        if(s.endLabel){
+          var last=s.pts[s.pts.length-1];
+          svg.appendChild(el('text',{x:x(cfg.x[1])+10,y:y(last.y)+(s.endBelow?19:-11),'text-anchor':'end','class':'slabel'},s.endLabel));
+        }
+        if(s.corner){
+          var cy=s.corner==='top'?m.t+13:H-m.b-8,tx=W-m.r;
+          var lab=el('text',{x:tx,y:cy,'text-anchor':'end','class':'slabel'},s.name);
+          svg.appendChild(lab);
+          var tw=lab.getComputedTextLength?lab.getComputedTextLength():s.name.length*6.5;
+          svg.appendChild(el('line',{x1:tx-tw-22,x2:tx-tw-6,y1:cy-4,y2:cy-4,'class':'line',style:'stroke:var('+s.color+')'}));
+        }
+        if(cfg.dots===false){
+          var mk=el('circle',{r:4,'class':'dot',style:'fill:var('+s.color+')',visibility:'hidden'});
+          svg.appendChild(mk);marks.push({s:s,el:mk});
+        }
+      });
+      g={x:x,y:y,W:W,cross:cross,marks:marks};
+      if(cur>=0)show(cur);
+    }
+
+    function show(i){
+      if(!g)return;
+      cur=i;var xv=xs[i],px=g.x(xv);
+      g.cross.setAttribute('x1',px);g.cross.setAttribute('x2',px);g.cross.setAttribute('visibility','visible');
+      (g.marks||[]).forEach(function(mk){
+        var hit=null;mk.s.pts.forEach(function(q){if(q.x===xv)hit=q;});
+        if(hit){mk.el.setAttribute('cx',g.x(hit.x));mk.el.setAttribute('cy',g.y(hit.y));mk.el.setAttribute('visibility','visible');}
+        else mk.el.setAttribute('visibility','hidden');
+      });
+      tip.textContent='';
+      var name='',rows=[];
+      cfg.series.forEach(function(s){
+        s.pts.forEach(function(p){
+          if(p.x===xv){
+            name=name||p.n;
+            var r=div('r');
+            if(cfg.series.length>1){var k=document.createElement('i');k.style.background='var('+s.color+')';r.appendChild(k);}
+            var b=document.createElement('b');b.textContent=(cfg.fmt?cfg.fmt(p.y):p.y)+' '+cfg.unit;r.appendChild(b);
+            if(cfg.series.length>1)r.appendChild(document.createTextNode('  '+s.name));
+            rows.push(r);
+          }
+        });
+      });
+      tip.appendChild(div('h',name));
+      rows.forEach(function(r){tip.appendChild(r);});
+      if(cfg.extra){var ex=cfg.extra(xv);if(ex)tip.appendChild(div('r',ex));}
+      tip.hidden=false;
+      var tw=tip.offsetWidth,left=px+12;
+      if(left+tw>g.W-2)left=px-12-tw;
+      if(left<2)left=2;
+      tip.style.left=left+'px';
+    }
+    function hide(){cur=-1;tip.hidden=true;if(g){g.cross.setAttribute('visibility','hidden');(g.marks||[]).forEach(function(mk){mk.el.setAttribute('visibility','hidden');});}}
+    function nearest(px){var best=0,bd=1e9;xs.forEach(function(v,i){var dd=Math.abs(g.x(v)-px);if(dd<bd){bd=dd;best=i;}});return best;}
+
+    svg.addEventListener('pointermove',function(e){if(!g)return;var r=svg.getBoundingClientRect();show(nearest(e.clientX-r.left));});
+    svg.addEventListener('pointerdown',function(e){if(!g)return;var r=svg.getBoundingClientRect();show(nearest(e.clientX-r.left));});
+    svg.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hide();});
+    host.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){show(Math.min(cur+1,xs.length-1));e.preventDefault();}
+      else if(e.key==='ArrowLeft'){show(Math.max(cur-1,0));e.preventDefault();}
+      else if(e.key==='Escape'){hide();}
+    });
+    host.addEventListener('blur',hide);
+    if(window.ResizeObserver){new ResizeObserver(draw).observe(host);}else{window.addEventListener('resize',draw);}
+    draw();
+  }
+
+  var phases=[{from:0,name:'Lying'},{from:5,name:'Leaning on the wall'},{from:15.83,name:'Lying'}];
+
+  var hr=[79.3,80.2,82.0,75.8,78.1,94.8,92.9,91.1,91.3,93.2,96.3,94.0,95.8,98.9,100.2];
+  var hrPts=hr.map(function(v,i){
+    return {x:i+0.5,y:v,n:(i<5?'Lying, minute '+(i+1):'Leaning, minute '+(i-4)),tag:(i===14?'100':null)};
+  });
+  hrPts.push({x:15.5,y:99.7,n:'Cuff reading, then lying down'});
+  hrPts.push({x:16.5,y:76.3,n:'Lying again, minute 1'});
+  hrPts.push({x:17.5,y:71.9,n:'Lying again, minute 2',tag:'72',below:true});
+  hrPts.push({x:18.25,y:76.0,n:'Lying again, last 30 s'});
+
+  chart(document.getElementById('hr-chart'),{
+    label:'Line chart of heart rate by minute. About 77 lying, 91 to 100 leaning on the wall for 10 minutes, and 72 to 76 after lying down again.',
+    x:[0,18.5],y:[64,106],yTicks:[70,80,90,100],xTicks:[0,5,10,15],unit:'bpm',phases:phases,
+    ref:{y:76.9,at:10.4,name:'lying baseline, 77'},
+    series:[{name:'Heart rate',color:'--s1',pts:hrPts}]
+  });
+
+  var bp=[
+    [3,106,73,'Lying, minute 3'],[4.25,108,72,'Lying, minute 5'],
+    [6,123,79,'Leaning, minute 1',1],[7,119,79,'Leaning, minute 2'],[8,121,78,'Leaning, minute 3'],[9,116,79,'Leaning, minute 4'],[10,115,83,'Leaning, minute 5'],
+    [12,120,83,'Leaning, minute 7',1],[13,124,77,'Leaning, minute 8'],[14,121,71,'Leaning, minute 9'],[15,125,82,'Leaning, minute 10'],
+    [17.75,116,75,'Lying again, 2 minutes',1]
+  ];
+  var pp={};
+  bp.forEach(function(r){pp[r[0]]=r[1]-r[2];});
+  function bpSeries(col,tags){return bp.map(function(r){return {x:r[0],y:r[col],n:r[3],gap:!!r[4],tag:tags[r[0]]||null};});}
+
+  chart(document.getElementById('bp-chart'),{
+    label:'Line chart of systolic and diastolic blood pressure. 106 over 73 and 108 over 72 lying, 115 to 125 over 71 to 83 leaning, and 116 over 75 after lying down again.',
+    x:[0,18.5],y:[56,134],yTicks:[60,80,100,120],xTicks:[0,5,10,15],unit:'mmHg',phases:phases,
+    extra:function(xv){return 'Pulse pressure '+pp[xv];},
+    series:[
+      {name:'Systolic',color:'--s1',endLabel:'Systolic',pts:bpSeries(1,{4.25:'108',15:'125'})},
+      {name:'Diastolic',color:'--s2',endLabel:'Diastolic',endBelow:true,pts:bpSeries(2,{})}
+    ]
+  });
+
+  // One-liter drink test, November 11: 5-minute mean heart rate from 09:20. x = minutes from 10:10, block midpoints.
+  var ors=[79.6,80.5,78.7,79.2,83.4,75.2,75.0,75.4,81.7,77.4,93.1,84.3,73.5,72.9,70.9,73.1,74.5,76.7,76.9,76.2,77.0,77.0,77.2];
+  chart(document.getElementById('ors-chart'),{
+    label:'Line chart of heart rate around a one-liter drink. About 80 while typing, 75 while watching TV, 93 while drinking, a dip to 71 at 20 minutes, and back to 77 by 45 minutes.',
+    x:[-50,66],y:[66,98],yTicks:[70,80,90],xTicks:[-40,-20,0,20,40],unit:'bpm',
+    phases:[{from:-50,name:'Typing'},{from:-30,name:'TV, no device'},{from:0,name:'Drink, then wait'}],
+    ref:{y:75.2,at:44,name:'calm level before, 75',below:true},
+    series:[{name:'Heart rate',color:'--s1',pts:ors.map(function(v,i){
+      var mins=-50+5*i,h=9+Math.floor((20+5*i)/60),m=(20+5*i)%60;
+      return {x:mins+2.5,y:v,n:h+':'+(m<10?'0':'')+m+', 5 minutes',tag:(i===10?'93':(i===14?'71':null)),below:i===14};
+    })}]
+  });
+
+  // Forehead hemoglobin, read from the app's charts. Rows: [session seconds, oxygenated, deoxygenated] in µM change.
+  // null = left out: the first minute, and 20 s on each side of a posture change.
+  var OX_ME=[[65,0.23,-0.04],[75,0.26,-0.45],[85,0.21,-0.42],[95,0.75,-0.41],[105,0.82,-0.64],[115,0.89,-0.68],[125,1.32,-0.81],[135,1.4,-0.92],[145,1.29,-1.04],[155,1.63,-1.16],[165,1.8,-1.14],[175,1.81,-1.21],[185,1.7,-1.19],[195,1.68,-1.15],[205,1.78,-1.15],[215,1.51,-1.32],[225,1.55,-1.68],[235,1.67,-1.6],[245,1.56,-1.34],[255,1.23,-1.39],[265,1.23,-1.88],[275,1.76,-2.06],[285,1.76,-1.86],[295,1.82,-1.84],[305,2.14,-1.71],[315,2.31,-1.68],[325,2.02,-1.77],[335,1.54,-1.69],[345,1.21,-1.67],[355,1.03,-1.62],[365,0.85,-1.67],[375,null,null],[385,null,null],[395,null,null],[405,-0.25,-0.76],[415,-0.17,-0.11],[425,0.19,0.11],[435,0.62,0.03],[445,0.82,0.13],[455,0.92,0.22],[465,1.49,0.13],[475,2.38,0.24],[485,2.7,0.41],[495,2.97,0.61],[505,3.03,0.74],[515,3.02,0.86],[525,3.1,0.9],[535,3.17,0.89],[545,3.03,0.76],[555,2.78,1.0],[565,null,null],[575,null,null],[585,null,null],[595,1.54,0.86],[605,1.32,1.01],[615,1.91,1.28],[625,2.62,1.57],[635,3.0,1.86],[645,3.17,2.04],[655,3.07,2.08],[665,3.08,2.17],[675,2.62,2.23],[685,3.15,2.5],[695,3.01,2.46],[705,2.83,2.54],[715,3.04,2.49],[725,3.21,2.47],[735,3.12,2.35],[745,3.66,2.33],[755,4.36,2.25],[765,4.22,2.27],[775,3.61,1.78],[785,2.76,1.83],[795,2.99,1.98],[805,3.1,2.13],[815,2.89,2.21],[825,2.59,2.32],[835,2.76,2.31],[845,3.23,2.35],[855,3.59,2.47],[865,3.49,2.36],[875,null,null],[885,null,null],[895,null,null],[905,1.88,-1.71],[915,3.48,-2.44],[925,3.65,-2.87],[935,3.61,-2.85],[945,3.71,-2.91],[955,3.87,-3.08],[965,3.66,-2.79],[975,3.58,-2.52],[985,3.53,-2.69],[995,3.68,-2.77],[1005,3.71,-2.86],[1015,3.54,-2.8],[1025,3.41,-2.81]];
+  var OX_CONTROL=[[65,0.16,null],[75,-0.0,null],[85,0.16,null],[95,3.68,null],[105,4.11,0.23],[115,3.67,-0.06],[125,2.52,-0.39],[135,1.69,-0.46],[145,1.03,-0.55],[155,0.61,-0.55],[165,0.48,-0.44],[175,0.15,-0.46],[185,0.33,-0.36],[195,0.92,-0.2],[205,1.12,-0.17],[215,1.07,-0.29],[225,0.97,-0.31],[235,0.91,-0.26],[245,1.04,-0.21],[255,1.18,-0.17],[265,1.62,-0.0],[275,1.73,-0.03],[285,1.76,-0.1],[295,1.76,-0.21],[305,1.34,-0.4],[315,0.96,-0.51],[325,0.86,-0.49],[335,1.04,-0.41],[345,null,null],[355,null,null],[365,null,null],[375,null,null],[385,-1.23,-1.7],[395,-1.4,-1.71],[405,-1.32,-1.75],[415,-1.41,-1.86],[425,-1.5,-1.78],[435,-1.63,-1.8],[445,-1.54,-1.75],[455,-1.49,-1.78],[465,-1.61,-1.78],[475,-1.6,-1.69],[485,-1.5,-1.64],[495,-1.78,-1.78],[505,-1.55,-1.7],[515,-1.42,-1.67],[525,null,null],[535,null,null],[545,null,null],[555,null,null],[565,-2.39,-1.52],[575,-2.42,-1.51],[585,-2.55,-1.58],[595,-2.59,-1.58],[605,-2.65,-1.54],[615,-2.59,-1.44],[625,-2.37,-1.26],[635,-2.62,-1.34],[645,-2.85,-1.38],[655,-2.9,-1.22],[665,-1.97,-1.06],[675,-2.03,-1.14],[685,-1.9,-1.18],[695,-2.08,-1.21],[705,-1.94,-1.26],[715,-2.22,-1.27],[725,-2.16,-1.27],[735,-1.88,-1.29],[745,-1.25,-1.18],[755,-0.7,-1.08],[765,-0.76,-1.18],[775,-0.84,-1.21],[785,-0.86,-1.28],[795,-0.72,null],[805,-0.91,null],[815,-0.92,null],[825,-0.7,null],[835,null,null],[845,null,null],[855,null,null],[865,null,null],[875,4.18,1.17],[885,4.68,0.66],[895,4.65,0.24],[905,4.6,0.01],[915,4.58,-0.08],[925,4.34,-0.25],[935,3.98,-0.45],[945,3.26,-0.7],[955,2.85,-0.76],[965,2.48,-0.88],[975,2.01,-0.96],[985,1.49,-1.02],[995,1.21,-1.13],[1005,0.89,-1.15],[1015,0.87,-1.07],[1025,0.79,-1.0],[1035,0.77,-0.92],[1045,0.72,-0.93],[1055,0.7,-0.91]];
+  var OX_STAND=[[65,-0.02,0.06],[75,-0.11,-0.15],[85,-0.11,-0.21],[95,0.07,-0.2],[105,0.12,-0.17],[115,0.37,-0.04],[125,0.66,0.24],[135,0.29,0.12],[145,0.59,0.24],[155,0.96,0.12],[165,0.57,0.29],[175,0.46,0.59],[185,-0.03,0.45],[195,0.65,0.46],[205,0.55,0.2],[215,0.2,0.14],[225,null,null],[235,null,null],[245,null,null],[255,null,null],[265,-3.33,1.17],[275,-3.68,1.62],[285,-3.79,1.98],[295,-3.55,2.19],[305,-3.63,2.37],[315,-3.53,2.4],[325,-4.02,2.26],[335,-3.78,2.93],[345,-4.47,2.75],[355,-3.88,3.1],[365,-3.74,2.96],[375,-4.44,2.49],[385,-4.75,2.11],[395,-4.11,2.19],[405,-3.91,2.25],[415,-4.34,2.3],[425,-4.64,2.27],[435,-5.03,2.4],[445,-4.51,2.65],[455,-4.5,2.51],[465,-4.01,2.56],[475,-3.48,2.34],[485,-3.18,2.47],[495,-2.98,2.49],[505,-3.1,2.54],[515,-2.56,2.78],[525,-2.47,2.94],[535,-2.88,3.2],[545,-2.67,3.28],[555,-2.33,3.2],[565,-2.02,3.17],[575,-1.71,3.16],[585,-1.84,3.4],[595,-1.47,3.56],[605,-1.15,3.59]];
+
+  function clock(sec){var mm=Math.floor(sec/60),ss=Math.round(sec%60);return mm+':'+(ss<10?'0':'')+ss;}
+  function oxChart(id,rows,ph,xmax,label,top){
+    function phaseAt(sec){var name='';ph.forEach(function(q){if(sec>=q.s)name=q.long;});return name;}
+    function pts(col){
+      var out=[],broken=true;
+      rows.forEach(function(r){
+        if(r[col]==null){broken=true;return;}
+        out.push({x:r[0]/60,y:r[col],n:clock(r[0])+' · '+phaseAt(r[0]),gap:broken});
+        broken=false;
+      });
+      return out;
+    }
+    var idx={};
+    rows.forEach(function(r){if(r[1]!=null&&r[2]!=null)idx[r[0]/60]=(r[1]-r[2]).toFixed(1);});
+    chart(document.getElementById(id),{
+      label:label,height:250,dots:false,
+      x:[0,xmax],y:[-6.2,6.2],yTicks:[-4,-2,0,2,4],xTicks:xmax>12?[0,5,10,15]:[0,2,4,6,8],unit:'µM',
+      fmt:function(v){return (v>0?'+':'')+v.toFixed(1);},
+      phases:ph.map(function(q){return {from:q.s/60,name:q.name};}),
+      ref:{y:0,at:0,name:''},
+      extra:function(xv){return idx[xv]!=null?'Index '+(idx[xv]>0?'+':'')+idx[xv]:'';},
+      series:[
+        {name:'Oxygenated',color:'--s2',corner:top==='o'?'top':'bottom',pts:pts(1)},
+        {name:'Deoxygenated',color:'--s1',corner:top==='o'?'bottom':'top',pts:pts(2)}
+      ]
+    });
+  }
+  oxChart('ox-me',OX_ME,
+    [{s:0,name:'Lie',long:'Lying'},{s:385,name:'Sit',long:'Sitting'},{s:575,name:'Stand',long:'Standing'},{s:885,name:'Lie',long:'Lying again'}],18.2,
+    'Line chart of my forehead hemoglobin through lying, sitting, standing and lying again. While standing both lines stay flat. After lying down the oxygenated line stays high and the deoxygenated line stays low.','o');
+  oxChart('ox-control',OX_CONTROL,
+    [{s:0,name:'Lie',long:'Lying'},{s:360,name:'Sit',long:'Sitting'},{s:540,name:'Stand',long:'Standing'},{s:850,name:'Lie',long:'Lying again'}],18.2,
+    'Line chart of the healthy control through the same protocol. While standing the oxygenated line climbs back from the third minute. After lying down it overshoots and settles within about 2 minutes.','o');
+  oxChart('ox-stand',OX_STAND,
+    [{s:0,name:'Sit',long:'Sitting'},{s:240,name:'Stand',long:'Standing'}],10.2,
+    'Line chart of my forehead hemoglobin on November 8, sitting and then standing. At the stand the oxygenated line falls about 4 and the deoxygenated line rises 2 to 3, and both hold for 6 minutes.','d');
+})();
+</script>
+</body>
+</html>

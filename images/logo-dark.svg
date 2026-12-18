@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 34" fill="none">
+  <rect x="1" y="3" width="28" height="28" rx="8" fill="#24594A"/>
+  <path d="M6.5 17.5H10.5L12.7 11.2L15.4 23.3L17.9 15.2L19.6 17.5H23.5" stroke="#FBF8F3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="24" cy="17.5" r="1.75" fill="#DF8E6A"/>
+  <text x="38" y="23" font-family="Georgia, 'Newsreader', serif" font-size="20" font-weight="500" letter-spacing="-0.02em" fill="#EFECE4">shortencovid</text>
+</svg>

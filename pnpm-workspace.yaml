@@ -1,0 +1,11 @@
+allowBuilds:
+  protobufjs: false
+minimumReleaseAgeExclude:
+  - '@redocly/api-docs@0.6.1'
+  - '@redocly/config@0.89.0'
+  - '@redocly/framework-asyncapi-sdk@0.1.0'
+  - '@redocly/framework-plugin-blog@0.1.1'
+  - '@redocly/framework@1.0.1'
+  - '@redocly/mock-server@0.15.0'
+  - '@redocly/replay@0.32.1'
+  - '@redocly/theme@0.73.1'

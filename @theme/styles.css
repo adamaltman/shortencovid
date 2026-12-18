@@ -1,0 +1,395 @@
+/*
+ * shortencovid.com — Warm Editorial Lab Notebook Theme
+ * Intentionally distinct from default Redocly SaaS documentation styling:
+ * warm alabaster paper, botanical pine & terracotta accents, Newsreader serif headings,
+ * Plus Jakarta Sans body copy, and JetBrains Mono for metrics.
+ */
+
+:root {
+  /* === Typography === */
+  --font-family-base: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --heading-font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --h1-font-family: var(--heading-font-family);
+  --h2-font-family: var(--heading-font-family);
+  --h3-font-family: var(--heading-font-family);
+  --font-family-monospaced: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --h1-font-weight: 500;
+  --h2-font-weight: 500;
+  --h3-font-weight: 500;
+  --heading-font-weight: 500;
+
+  --font-size-base: 16px;
+  --h1-font-size: 44px;
+  --h1-line-height: 1.14;
+  --h2-font-size: 30px;
+  --h2-line-height: 1.24;
+  --h3-font-size: 23px;
+  --h3-line-height: 1.3;
+
+  /* === True Warm Paper/Stone Neutral Scale (replaces Redocly cool-slate defaults) === */
+  --color-warm-grey-1: #fbf8f3;
+  --color-warm-grey-2: #f3ede2;
+  --color-warm-grey-3: #e7dfd1;
+  --color-warm-grey-4: #d6ccb9;
+  --color-warm-grey-5: #aba190;
+  --color-warm-grey-6: #7c7569;
+  --color-warm-grey-7: #5e584e;
+  --color-warm-grey-8: #434039;
+  --color-warm-grey-9: #2f2d28;
+  --color-warm-grey-10: #22211d;
+  --color-warm-grey-11: #191815;
+
+  /* === Botanical Pine Brand Scale (Light) === */
+  --color-brand-1: #edf4f1;
+  --color-brand-2: #d4e6df;
+  --color-brand-3: #aecfc3;
+  --color-brand-4: #7fb2a0;
+  --color-brand-5: #4f8c78;
+  --color-brand-6: #24594a;
+  --color-brand-7: #1f4c3f;
+  --color-brand-8: #1a4035;
+  --color-brand-9: #15342b;
+  --color-brand-10: #112922;
+  --color-brand-11: #0c1f19;
+  --color-primary-base: #24594a;
+  --text-color-on-color: #fbf8f3;
+
+  /* === Warm Paper Surfaces & Ink (Light) === */
+  --bg-color: #fbf8f3;
+  --bg-color-tonal: #f4eee3;
+  --bg-color-hover: #f1e9dc;
+  --bg-color-active: #e9dfd0;
+  --bg-color-raised: #fffdf9;
+
+  --layer-color: #f3ede2;
+  --layer-color-hover: #ebe3d4;
+  --layer-color-active: #e3d8c6;
+  --layer-color-raised: #fffdf9;
+  --layer-color-ontonal: #fffdf9;
+
+  --text-color-primary: #1e1d1a;
+  --text-color-secondary: #434039;
+  --text-color-description: #635d53;
+  --text-color-helper: #7c7569;
+  --heading-text-color: #191815;
+
+  --border-color-primary: #dfd6c6;
+  --border-color-secondary: #e7dfd1;
+  --input-border-color-hover: #b85d3b;
+
+  /* === Editorial Links === */
+  --link-color-primary: #24594a;
+  --link-color-primary-hover: #b85d3b;
+  --link-color-visited: #24594a;
+  --link-decoration: underline 1px rgba(36, 89, 74, 0.38);
+  --link-decoration-hover: underline 1.5px #b85d3b;
+  --link-underline-offset: 4px;
+
+  /* === Chrome: Navbar & Footer === */
+  --navbar-bg-color: rgba(251, 248, 243, 0.9);
+  --navbar-border-color: #e6ddce;
+  --navbar-text-color: #2f2d28;
+  --navbar-height: 68px;
+
+  --footer-bg-color: #f4eee3;
+  --footer-border-color: #e6ddce;
+  --footer-text-color: #635d53;
+
+  /* === Custom Notebook Accents === */
+  --sc-terracotta: #b85d3b;
+  --sc-terracotta-soft: rgba(184, 93, 59, 0.11);
+  --sc-pine-soft: rgba(36, 89, 74, 0.09);
+  --sc-paper-card: #fffdf9;
+}
+
+:root.dark {
+  /* === Warm Deep Charcoal Neutral Scale (Dark) === */
+  --color-warm-grey-1: #111311;
+  --color-warm-grey-2: #151715;
+  --color-warm-grey-3: #1c201c;
+  --color-warm-grey-4: #262b26;
+  --color-warm-grey-5: #363c36;
+  --color-warm-grey-6: #5c625b;
+  --color-warm-grey-7: #858074;
+  --color-warm-grey-8: #a39d90;
+  --color-warm-grey-9: #cbc6ba;
+  --color-warm-grey-10: #e4e0d6;
+  --color-warm-grey-11: #efece4;
+
+  /* === Botanical Seafoam Scale (Dark) === */
+  --color-brand-1: #16241f;
+  --color-brand-2: #1d332c;
+  --color-brand-3: #26453b;
+  --color-brand-4: #366355;
+  --color-brand-5: #4f8c78;
+  --color-brand-6: #7cc4ae;
+  --color-brand-7: #91d1bd;
+  --color-brand-8: #a8dccb;
+  --color-brand-9: #c1e7da;
+  --color-brand-10: #daf2e9;
+  --color-brand-11: #effaf6;
+  --color-primary-base: #7cc4ae;
+  --text-color-on-color: #121513;
+
+  /* === Warm Deep Charcoal Surfaces & Ivory Ink (Dark) === */
+  --bg-color: #151715;
+  --bg-color-tonal: #1b1e1b;
+  --bg-color-hover: #232723;
+  --bg-color-active: #2b302b;
+  --bg-color-raised: #1e221e;
+
+  --layer-color: #1c201c;
+  --layer-color-hover: #252a25;
+  --layer-color-active: #2e342e;
+  --layer-color-raised: #202420;
+  --layer-color-ontonal: #1e221e;
+
+  --text-color-primary: #efece4;
+  --text-color-secondary: #cbc6ba;
+  --text-color-description: #a39d90;
+  --text-color-helper: #858074;
+  --heading-text-color: #f6f3eb;
+
+  --border-color-primary: #2f342e;
+  --border-color-secondary: #262b26;
+  --input-border-color-hover: #df8e6a;
+
+  --link-color-primary: #7cc4ae;
+  --link-color-primary-hover: #df8e6a;
+  --link-color-visited: #7cc4ae;
+  --link-decoration: underline 1px rgba(124, 196, 174, 0.4);
+  --link-decoration-hover: underline 1.5px #df8e6a;
+
+  --navbar-bg-color: rgba(21, 23, 21, 0.9);
+  --navbar-border-color: #262b26;
+  --navbar-text-color: #e4e0d6;
+
+  --footer-bg-color: #111311;
+  --footer-border-color: #242924;
+  --footer-text-color: #9b9588;
+
+  --sc-terracotta: #df8e6a;
+  --sc-terracotta-soft: rgba(223, 142, 106, 0.14);
+  --sc-pine-soft: rgba(124, 196, 174, 0.12);
+  --sc-paper-card: #1b1f1b;
+}
+
+/* === Hide vanilla Redocly developer-docs actions & doc pagination === */
+[data-component-name='PageActions/PageActions'],
+[data-component-name='PageNavigation/PageNavigation'] {
+  display: none !important;
+}
+
+/* === Base Editorial Polish === */
+html,
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color-primary);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Frosted warm-paper header */
+header,
+[data-component-name='Navbar/Navbar'] {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--navbar-border-color) !important;
+}
+
+/* Editorial typography refinement */
+h1,
+h2,
+h3 {
+  font-family: var(--heading-font-family) !important;
+  letter-spacing: -0.02em;
+}
+
+p,
+li {
+  line-height: 1.75;
+}
+
+code {
+  font-family: var(--font-family-monospaced);
+  font-size: 0.88em;
+  background: var(--sc-pine-soft);
+  color: var(--color-primary-base);
+  border-radius: 5px;
+  padding: 0.12em 0.42em;
+}
+
+blockquote {
+  border-left: 3px solid var(--sc-terracotta) !important;
+  background: var(--layer-color);
+  border-radius: 0 12px 12px 0;
+  padding: 1rem 1.35rem !important;
+  font-family: var(--heading-font-family);
+  font-style: italic;
+  font-size: 1.12rem;
+  color: var(--text-color-primary);
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border-color-primary);
+  margin: 2.5rem 0;
+}
+
+/* === Blog Cards & Templates === */
+[data-component-name='Blog/PostCard'] {
+  background: var(--sc-paper-card);
+  border: 1px solid var(--border-color-secondary) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 1px 2px rgba(30, 29, 26, 0.04);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease !important;
+}
+
+[data-component-name='Blog/PostCard']:hover {
+  transform: translateY(-3px);
+  border-color: var(--sc-terracotta) !important;
+  box-shadow: 0 14px 32px rgba(30, 29, 26, 0.08);
+}
+
+[data-component-name='Blog/PostCard'] a {
+  font-family: var(--heading-font-family);
+  letter-spacing: -0.015em;
+}
+
+/* Editorial category pills across cards, post headers, and author profile */
+[data-component-name='Blog/PostCard'] [data-component-name='Tag/Tag'],
+[data-component-name='Blog/BlogPostTemplate'] [data-component-name='Tag/Tag'],
+[data-component-name='Blog/AuthorProfile'] [data-component-name='Tag/Tag'] {
+  background: var(--sc-terracotta-soft) !important;
+  color: var(--sc-terracotta) !important;
+  border: 1px solid transparent !important;
+  font-family: var(--font-family-monospaced);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 999px !important;
+}
+
+[data-component-name='Blog/AuthorProfile'] a {
+  text-decoration: none !important;
+}
+
+[data-component-name='Blog/AuthorProfile'] a:hover [data-component-name='Tag/Tag'] {
+  border-color: var(--sc-terracotta) !important;
+}
+
+/* Warm circular frame behind Adam's illustrated portrait */
+[data-component-name='Blog/BlogPostTemplate'] img[src*='adam.png'],
+[data-component-name='Blog/PostCard'] img[src*='adam.png'],
+[data-component-name='Blog/AuthorProfile'] img[src*='adam.png'],
+[data-component-name='Blog/BlogListTemplate'] img[src*='adam.png'] {
+  background: #ede6d9;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+/* Article reading column polish */
+[data-component-name='Blog/BlogPostTemplate'] h1 {
+  font-size: clamp(2.15rem, 4.2vw, 3.15rem) !important;
+  line-height: 1.12 !important;
+  font-weight: 500 !important;
+}
+
+[data-component-name='Blog/BlogPostTemplate'] article p,
+[data-component-name='Blog/BlogPostTemplate'] article li {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: var(--text-color-secondary);
+}
+
+[data-component-name='Blog/BlogPostTemplate'] article strong {
+  color: var(--text-color-primary);
+  font-weight: 600;
+}
+
+[data-component-name='Blog/BlogPostTemplate'] article h2 {
+  display: block;
+  width: 100%;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color-secondary);
+  font-size: 1.75rem;
+}
+
+/* Blog index hero */
+[data-component-name='Blog/BlogListTemplate'] h1 {
+  font-size: clamp(2.2rem, 4vw, 3rem) !important;
+  font-weight: 500 !important;
+}
+
+/* === Native Markdoc Wide Pages: Hero, Eyebrow, Cards, Columns, BackgroundContainer === */
+[data-component-name='Eyebrow/Eyebrow'],
+[data-component-name='Landing/LandingEyebrow'] {
+  font-family: var(--font-family-monospaced) !important;
+  font-size: 12px !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: var(--sc-terracotta) !important;
+}
+
+/* Editorial card styling for Interventions & Home cards (let native outlined Card keep its single border) */
+[class*='Card__CardContentWrapper'] {
+  background: var(--sc-paper-card) !important;
+  border-radius: 16px !important;
+}
+
+/* Structured Reason / Programming / Since spec rows inside Intervention cards */
+[class*='Card__Body'] ul {
+  list-style: none !important;
+  margin: 0.75rem 0 0 !important;
+  padding: 0 !important;
+}
+
+[class*='Card__Body'] li {
+  margin: 0 !important;
+  padding: 0.6rem 0 !important;
+  border-top: 1px solid var(--border-color-secondary);
+  font-size: 0.94rem !important;
+  line-height: 1.6 !important;
+  color: var(--text-color-secondary);
+}
+
+[class*='Card__Body'] li::marker {
+  content: none !important;
+}
+
+[class*='Card__Body'] li:last-child {
+  padding-bottom: 0 !important;
+}
+
+[class*='Card__Body'] li > p {
+  margin: 0 !important;
+}
+
+[class*='Card__Body'] li > strong:first-child,
+[class*='Card__Body'] li > p > strong:first-child {
+  display: block;
+  font-family: var(--font-family-monospaced);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-color-helper);
+  margin-bottom: 0.2rem;
+}
+
+/* Make the blog-posts grid feel spacious even with 1-2 posts */
+article div:has(> [data-component-name='Blog/PostCard']),
+[data-component-name='Blog/BlogListTemplate'] div:has(> [data-component-name='Blog/PostCard']) {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+}
+
+/* Keep a lone vertical post card balanced rather than ultra-tall */
+article div:has(> [data-component-name='Blog/PostCard']) > [data-component-name='Blog/PostCard']:only-child,
+[data-component-name='Blog/BlogListTemplate'] div:has(> [data-component-name='Blog/PostCard']) > [data-component-name='Blog/PostCard']:only-child {
+  max-width: 540px;
+}

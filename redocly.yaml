@@ -1,0 +1,100 @@
+plugins:
+  - '@redocly/framework-plugin-blog/plugin.js'
+
+seo:
+  siteUrl: https://shortencovid.com
+  title: shortencovid.com
+  description: Field notes and home measurements from a post-COVID recovery.
+
+logo:
+  srcSet: './images/logo-light.svg light, ./images/logo-dark.svg dark'
+  altText: shortencovid
+  link: /
+  favicon: ./images/favicon.svg
+
+links:
+  - href: https://fonts.googleapis.com
+    rel: preconnect
+  - href: https://fonts.gstatic.com
+    rel: preconnect
+    crossorigin: anonymous
+  - href: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap'
+    rel: stylesheet
+
+navbar:
+  items:
+    - label: Home
+      page: index.md
+    - label: Journal
+      href: /blog
+    - label: Interventions
+      page: interventions.md
+    - label: Measurements
+      page: measurements.md
+    - label: About
+      page: about.md
+
+sidebar:
+  hide: true
+
+markdown:
+  lastUpdatedBlock:
+    hide: true
+  editPage:
+    hide: true
+
+search:
+  hide: true
+
+feedback:
+  hide: true
+
+footer:
+  copyrightText: 'Personal notes and home measurements. Not medical advice.'
+  items:
+    - group: Notebook
+      items:
+        - label: Journal
+          href: /blog
+        - label: Interventions
+          page: interventions.md
+        - label: Measurements
+          page: measurements.md
+        - label: About
+          page: about.md
+        - label: RSS Feed
+          href: /blog/feed.xml
+
+ignore:
+  - 'drafts/**/*'
+  - 'README.md'
+  - 'package.json'
+  - 'pnpm-lock.yaml'
+  - 'pnpm-workspace.yaml'
+
+redocly.blog:
+  path: blog
+  title: Field Notes
+  description: Updates and home measurements from a post-COVID recovery.
+  share:
+    - x
+    - linkedin
+    - facebook
+    - email
+    - copy-link
+  authors:
+    - id: adam-altman
+      name: Adam Altman
+      bio: Writing from home
+      image: adam.png
+      description: Documenting one post-COVID autonomic recovery through plain updates and home measurements. Nothing here is medical advice or a treatment claim.
+  categories:
+    - id: updates
+      label: Updates
+      description: Snapshots and progress notes along the recovery.
+    - id: measurements
+      label: Measurements
+      description: Heart rate, sleep, and home-tracking observations.
+    - id: rebuilding
+      label: Rebuilding
+      description: Pacing, routines, and gradual return to activity.
