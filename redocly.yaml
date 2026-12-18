@@ -2,7 +2,7 @@ plugins:
   - '@redocly/framework-plugin-blog/plugin.js'
 
 seo:
-  siteUrl: https://shortencovid.com
+  siteUrl: https://www.shortencovid.com
   title: shortencovid.com
   description: Field notes and home measurements from a post-COVID recovery.
 
