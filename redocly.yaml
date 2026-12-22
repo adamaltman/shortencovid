@@ -26,7 +26,6 @@ navbar:
     - label: Home
       page: index.md
     - label: Journal
-      href: /blog
     - label: Interventions
       page: interventions.md
     - label: Measurements
@@ -55,7 +54,6 @@ footer:
     - group: Notebook
       items:
         - label: Journal
-          href: /blog
         - label: Interventions
           page: interventions.md
         - label: Measurements
@@ -63,7 +61,6 @@ footer:
         - label: About
           page: about.md
         - label: RSS Feed
-          href: /blog/feed.xml
 
 ignore:
   - 'drafts/**/*'
