@@ -72,29 +72,30 @@ ignore:
   - 'pnpm-lock.yaml'
   - 'pnpm-workspace.yaml'
 
-redocly.blog:
-  path: blog
-  title: Field Notes
-  description: Updates and home measurements from a post-COVID recovery.
-  share:
-    - x
-    - linkedin
-    - facebook
-    - email
-    - copy-link
-  authors:
-    - id: adam-altman
-      name: Adam Altman
-      bio: Writing from home
-      image: adam.png
-      description: Documenting one post-COVID autonomic recovery through plain updates and home measurements. Nothing here is medical advice or a treatment claim.
-  categories:
-    - id: updates
-      label: Updates
-      description: Snapshots and progress notes along the recovery.
-    - id: measurements
-      label: Measurements
-      description: Heart rate, sleep, and home-tracking observations.
-    - id: rebuilding
-      label: Rebuilding
-      description: Pacing, routines, and gradual return to activity.
+pluginsConfig:
+  blog:
+    path: blog
+    title: Field Notes
+    description: Updates and home measurements from a post-COVID recovery.
+    share:
+      - x
+      - linkedin
+      - facebook
+      - email
+      - copy-link
+    authors:
+      - id: adam-altman
+        name: Adam Altman
+        bio: Writing from home
+        image: adam.png
+        description: Documenting one post-COVID autonomic recovery through plain updates and home measurements. Nothing here is medical advice or a treatment claim.
+    categories:
+      - id: updates
+        label: Updates
+        description: Snapshots and progress notes along the recovery.
+      - id: measurements
+        label: Measurements
+        description: Heart rate, sleep, and home-tracking observations.
+      - id: rebuilding
+        label: Rebuilding
+        description: Pacing, routines, and gradual return to activity.

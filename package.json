@@ -6,7 +6,7 @@
     "build": "framework build"
   },
   "dependencies": {
-    "@redocly/framework": "1.0.1",
-    "@redocly/framework-plugin-blog": "0.1.1"
+    "@redocly/framework": "1.0.3",
+    "@redocly/framework-plugin-blog": "0.1.3"
   }
 }
